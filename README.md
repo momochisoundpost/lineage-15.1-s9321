@@ -42,7 +42,7 @@ This repository is the central hub and release archive for running modern **Andr
    - **Capacitive Keys & Virtual NavBar:** Menu short-press = Recents, long-press = Menu, plus toggleable on-screen navigation bar in **Settings → System → Buttons**
    - **Gestures:** Toggleable **Tap to Wake (DT2W)**, Status Bar & Lockscreen **Double-Tap to Sleep (DT2S)**, **Volume-Up Wake**, and **MIUI-style Bottom-2/3 Three-Finger Swipe-Down Screenshot** (with `InputDispatcher::pilferMonitorPointers` touch cancellation so apps underneath never scroll or click)
    - **PowerPlanSettings:** NVIDIA Shield-style **Power Plan** (Performance / Balanced / Battery / Custom) integrated in **Settings → Battery**
-5. **Opt-In Tegra 4i GLES 3.0 Wrapper (`tegra4i_gles3_wrap`) & Gaming Mode (`GamingModeSettings` + `GameBoostService`):**
+5. **Opt-In Tegra 4i/4 GLES 3.0 Wrapper ([`tegra4i_gles3_wrap`](https://github.com/momochisoundpost/tegra4i_gles3_wrap)) & Gaming Mode (`GamingModeSettings` + `GameBoostService`):**
    - **Per-App Driver Selector:** Ships zero-`TEXTREL` C99 EGL/GLES wrapper libraries (`libEGL_t4i.so`, `libGLESv2_t4i.so`, `libGLESv1_CM_t4i.so`) in `/vendor/lib/egl/` with native passthrough by default (stock Tegra blobs & `egl.cfg` untouched) and opt-in GLES 3.0 translation + ETC2 software decode per app via **Settings → Display → Gaming Mode**.
    - **Per-App Resolution Scaling (`540p` / `720p` / `1080p`):** Portrait/landscape-aware surface downscaling (`SCALE_TO_WINDOW` + FBO-0 `glViewport`/`glScissor` scaling) to relieve Tegra 4i fillrate bottlenecks while keeping full-screen centered rendering.
    - **Built-In Game Presets:** Ships `/system/etc/tegra_gles3.conf` (layered with user overrides in `/data/misc/t4i_gaming/tegra_gles3.conf`) with verified presets for **Free Fire** (`720p`, `gles3`), **Mobile Legends**, and **Minecraft PE** (`540p`).
@@ -84,6 +84,7 @@ All 4 device/kernel/vendor/HAL repositories live on the **`lineage-15.1`** branc
 | [proprietary_vendor_wiko_s9321](https://github.com/momochisoundpost/proprietary_vendor_wiko_s9321/tree/lineage-15.1) | `lineage-15.1` | Unmodified proprietary vendor blobs (`s9321` / `ceres`) |
 | [android_hardware_nvidia_power](https://github.com/momochisoundpost/android_hardware_nvidia_power/tree/lineage-15.1) | `lineage-15.1` | Tegra 4i Power HAL (`power@1.0`, launch/interaction/GPU boost, PowerPlan, DT2W) |
 | [s9321-los151-patches](https://github.com/momochisoundpost/s9321-los151-patches) | `main` | 34 AOSP/LineageOS patches across 15 repos, local manifest, and Docker build setup |
+| [tegra4i_gles3_wrap](https://github.com/momochisoundpost/tegra4i_gles3_wrap) | `main` | Standalone pure-C99, 0-`TEXTREL` opt-in GLES 2.0 → 3.0 wrapper, driver bugfix layer, and per-app resolution scaler for NVIDIA Tegra 4i (`T148`) & Tegra 4 (`T114`) |
 
 ---
 
