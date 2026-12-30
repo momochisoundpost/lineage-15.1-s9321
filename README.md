@@ -12,8 +12,8 @@ This repository is the central hub and release archive for running modern **Andr
 
 | File | Size | SHA-256 |
 |---|---|---|
-| `lineage-15.1-20261230-UNOFFICIAL-s9321.zip` | 321.62 MiB (`337,238,037` B) | `ba160de1e3a5d768c17d86961a18d117aedcb547e5075581afa90a7dc43bfd56` |
-| `boot.img` | 5.38 MiB (`5,638,144` B) | `18c77b95eed26d688a15226f2581c0c2c161fe4080c6a24ff792e434452ef647` |
+| `lineage-15.1-20261230-UNOFFICIAL-s9321.zip` | 326.85 MiB (`342,725,334` B) | `c3a2733ce3909dea015bedbf0d6a53dcf05e8d6a92f3e4871d9b4f4eb6457cca` |
+| `boot.img` | 5.38 MiB (`5,638,144` B) | `d87d9a4b5be1792ead9eee27be3de17b32c4849ea1020b7780c80ee07461b15d` |
 | `SHA256SUMS.txt` | — | Release checksums |
 
 ---
@@ -42,6 +42,11 @@ This repository is the central hub and release archive for running modern **Andr
    - **Capacitive Keys & Virtual NavBar:** Menu short-press = Recents, long-press = Menu, plus toggleable on-screen navigation bar in **Settings → System → Buttons**
    - **Gestures:** Toggleable **Tap to Wake (DT2W)**, Status Bar & Lockscreen **Double-Tap to Sleep (DT2S)**, **Volume-Up Wake**, and **MIUI-style Bottom-2/3 Three-Finger Swipe-Down Screenshot** (with `InputDispatcher::pilferMonitorPointers` touch cancellation so apps underneath never scroll or click)
    - **PowerPlanSettings:** NVIDIA Shield-style **Power Plan** (Performance / Balanced / Battery / Custom) integrated in **Settings → Battery**
+5. **Opt-In Tegra 4i GLES 3.0 Wrapper (`tegra4i_gles3_wrap`) & Gaming Mode (`GamingModeSettings` + `GameBoostService`):**
+   - **Per-App Driver Selector:** Ships zero-`TEXTREL` C99 EGL/GLES wrapper libraries (`libEGL_t4i.so`, `libGLESv2_t4i.so`, `libGLESv1_CM_t4i.so`) in `/vendor/lib/egl/` with native passthrough by default (stock Tegra blobs & `egl.cfg` untouched) and opt-in GLES 3.0 translation + ETC2 software decode per app via **Settings → Display → Gaming Mode**.
+   - **Per-App Resolution Scaling (`540p` / `720p` / `1080p`):** Portrait/landscape-aware surface downscaling (`SCALE_TO_WINDOW` + FBO-0 `glViewport`/`glScissor` scaling) to relieve Tegra 4i fillrate bottlenecks while keeping full-screen centered rendering.
+   - **Built-In Game Presets:** Ships `/system/etc/tegra_gles3.conf` (layered with user overrides in `/data/misc/t4i_gaming/tegra_gles3.conf`) with verified presets for **Free Fire** (`720p`, `gles3`), **Mobile Legends**, and **Minecraft PE** (`540p`).
+   - **Auto Game Boost (`GameBoostService`):** Event-driven (`IProcessObserver`, `0.0%` idle CPU, `0` wakelocks) background RAM trim, elevated game process priority, `nvpowerhal` Max Performance profile, and multi-process **Auto-DND** — automatically triggered for games detected via Android `CATEGORY_GAME`/`FLAG_IS_GAME` (or explicitly registered), with per-app `game = off` override and instant restore on exit.
 
 ---
 
@@ -61,6 +66,7 @@ This repository is the central hub and release archive for running modern **Andr
 | WebView & TLS | **Working** | Chromium WebView `100.0.4896.127` (GLES 2.0), 202 updated root CAs |
 | Gestures & Input | **Working** | DT2W (doze-mode, toggleable), DT2S, Volume-Up wake, MIUI-style 3-finger screenshot, Menu→Recents & Virtual NavBar |
 | Power Plan & ZRAM | **Working** | `PowerPlanSettings` (`nvpowerhal`), 768 MB LZO ZRAM swap |
+| Gaming Mode & GLES 3.0 Wrapper | **Working (Opt-In)** | `tegra4i_gles3_wrap` (`540p`/`720p`/`1080p` scaling, Free Fire / Mobile Legends / Minecraft PE presets) + `GamingModeSettings` & `GameBoostService` (RAM trim, Max Perf, Auto-DND) |
 | microG & Emojis | **Working** | Built-in `FAKE_PACKAGE_SIGNATURE` spoofing, `NotoColorEmoji` v2.047 |
 | SELinux | **Permissive (Known Status)** | Currently boots in `Permissive` mode; `Enforcing` policy rules are planned for a follow-up release |
 
@@ -74,7 +80,7 @@ All 4 device/kernel/vendor/HAL repositories live on the **`lineage-15.1`** branc
 |---|---|---|
 | [lineage-15.1-s9321](https://github.com/momochisoundpost/lineage-15.1-s9321) | `main` | Central hub, TWRP-flashable releases, and checksums |
 | [android_kernel_wiko_s9321](https://github.com/momochisoundpost/android_kernel_wiko_s9321/tree/lineage-15.1) | `lineage-15.1` | Linux `3.4.65-twistlickdip` kernel with Oreo backports & DT2W |
-| [android_device_wiko_s9321](https://github.com/momochisoundpost/android_device_wiko_s9321/tree/lineage-15.1) | `lineage-15.1` | Device tree, HIDL manifests, `LD_SHIM_LIBS` shims, `PowerPlanSettings`, tuning |
+| [android_device_wiko_s9321](https://github.com/momochisoundpost/android_device_wiko_s9321/tree/lineage-15.1) | `lineage-15.1` | Device tree, HIDL manifests, `LD_SHIM_LIBS` shims, `tegra4i_gles3_wrap`, `GamingModeSettings`, `PowerPlanSettings`, tuning |
 | [proprietary_vendor_wiko_s9321](https://github.com/momochisoundpost/proprietary_vendor_wiko_s9321/tree/lineage-15.1) | `lineage-15.1` | Unmodified proprietary vendor blobs (`s9321` / `ceres`) |
 | [android_hardware_nvidia_power](https://github.com/momochisoundpost/android_hardware_nvidia_power/tree/lineage-15.1) | `lineage-15.1` | Tegra 4i Power HAL (`power@1.0`, launch/interaction/GPU boost, PowerPlan, DT2W) |
 | [s9321-los151-patches](https://github.com/momochisoundpost/s9321-los151-patches) | `main` | 34 AOSP/LineageOS patches across 15 repos, local manifest, and Docker build setup |
